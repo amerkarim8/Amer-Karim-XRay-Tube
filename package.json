@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-xray-tube",
+  "version": "1.0.0",
+  "description": "The shortest wavelength an X-ray tube can produce, the photon energy and frequency behind it, the speed of the electrons, and the voltage a wavelength needs - an Arabic study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "x-ray", "wavelength", "photon", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
