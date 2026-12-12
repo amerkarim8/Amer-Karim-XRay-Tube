@@ -235,10 +235,8 @@
     var dashed = line(cutX, 12, cutX, h - pad, 'rgba(155,122,208,.85)');
     dashed.setAttribute('stroke-dasharray', '5 4');
     chart.appendChild(dashed);
-    chart.appendChild(label(cutX + 6, 26, 'λmin ' + s.cutoffNm.toFixed(5) + ' nm', 'start'));
-    chart.appendChild(label(pad - 8, 20, maxKev.toFixed(0) + ' keV', 'end'));
-    chart.appendChild(label(pad - 8, h - pad + 4, '0', 'end'));
-    chart.appendChild(label(pad, h - pad + 18, s.cutoffNm.toFixed(4) + ' nm', 'start'));
+    chart.appendChild(label(pad + 10, 22, maxKev.toFixed(0) + ' keV', 'start'));
+    chart.appendChild(label(pad, h - pad + 18, 'λmin ' + s.cutoffNm.toFixed(4) + ' nm', 'start'));
     chart.appendChild(label(w - 14, h - pad + 18, topLambda.toFixed(4) + ' nm', 'end'));
     chart.appendChild(label(w / 2, h - 8, 'λ', 'middle', '12'));
   }
