@@ -21,7 +21,7 @@
   function num(value, name) {
     var n = typeof value === 'string' ? Number(value) : value;
     if (typeof n !== 'number' || !isFinite(n)) {
-      throw new TypeError(name + ' must be a number');
+      throw new TypeError(name + ' لازم يكون رقم');
     }
     return n;
   }
@@ -32,12 +32,12 @@
   }
 
   function tube(voltageKv) {
-    var kv = num(voltageKv, 'the tube voltage');
+    var kv = num(voltageKv, 'فولت الأنبوبة');
     if (kv <= 0) {
-      throw new Error('The tube voltage must be above zero: without an accelerating voltage there are no X-rays');
+      throw new Error('فولت الأنبوبة لازم يكون أكبر من صفر: من غير فولت تعجيل مفيش أشعة سينية');
     }
     if (kv > 1000) {
-      throw new Error('That is over 1000 kV, which is beyond any teaching tube');
+      throw new Error('ده فوق 1000 كيلوفولت، وأكبر من أي أنبوبة تعليمية');
     }
     var volts = kv * 1000;
     var lambdaMin = HC_OVER_E / volts;                 // m
@@ -67,9 +67,9 @@
   }
 
   function voltageForWavelength(nm) {
-    var wavelength = num(nm, 'the wavelength');
+    var wavelength = num(nm, 'الطول الموجي');
     if (wavelength <= 0) {
-      throw new Error('The wavelength must be above zero');
+      throw new Error('الطول الموجي لازم يكون أكبر من صفر');
     }
     var metres = wavelength * 1e-9;
     var volts = HC_OVER_E / metres;
@@ -85,7 +85,7 @@
 
   function spectrum(voltageKv, points) {
     var t = tube(voltageKv);
-    var n = points === undefined ? 40 : Math.max(2, Math.floor(num(points, 'the point count')));
+    var n = points === undefined ? 40 : Math.max(2, Math.floor(num(points, 'عدد النقاط')));
     var rows = [];
     var top = t.lambdaMinNm * 6;
     for (var i = 0; i < n; i++) {
