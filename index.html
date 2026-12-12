@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · أنبوبة الأشعة السينية وأقصر طول موجي</title>
+<meta name="description" content="فولت الأنبوبة وأقصر طول موجي للأشعة السينية، وأقصى طاقة فوتون وتردد، وسرعة الإلكترونات، والفولت المطلوب لطول موجي معين، مع رسم الطيف.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  html, body { min-height:100%; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:640px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:150px;
+  }
+  input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  svg { width:100%; height:auto; display:block; margin-top:12px; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:120px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· أنبوبة الأشعة السينية</span></h1>
+  <p class="sub">فولت الأنبوبة بيحدد أقصر طول موجي تقدر الأنبوبة تنتجه، وأقصى طاقة فوتون، وسرعة الإلكترونات اللي بتصنع الأشعة. والصفحة بتحسب الطريق العكسي كمان.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. من الفولت إلى أقصر طول موجي</h2>
+    <p class="hint">الإلكترون بيتسارع بفولت الأنبوبة، وطاقته كلها تتحول لفوتون واحد في أحسن حالة، فبيطلع أقصر طول موجي ممكن: <span class="ltr">λmin = hc / eV</span>.</p>
+    <div class="row">
+      <label for="kv">فولت الأنبوبة (kV)</label>
+      <input type="number" id="kv" value="30" min="1" max="1000" step="1">
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">أقصر طول موجي</div><div class="v" id="lamMin">-</div></div>
+      <div class="cell"><div class="k">أقصى طاقة فوتون</div><div class="v" id="maxE">-</div></div>
+      <div class="cell"><div class="k">أقصى تردد</div><div class="v" id="maxF">-</div></div>
+      <div class="cell"><div class="k">سرعة الإلكترونات</div><div class="v" id="speed">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. من الطول الموجي إلى الفولت</h2>
+    <p class="hint">لو عندك طول موجي مطلوب، الفولت اللي لازم تشتغل عليه الأنبوبة هو <span class="ltr">V = hc / eλ</span>.</p>
+    <div class="row">
+      <label for="nm">الطول الموجي (nm)</label>
+      <input type="number" id="nm" value="0.05" min="0.0001" step="0.001">
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الفولت المطلوب</div><div class="v" id="needV">-</div></div>
+      <div class="cell"><div class="k">طاقة الفوتون</div><div class="v" id="photonE">-</div></div>
+      <div class="cell"><div class="k">التردد</div><div class="v" id="photonF">-</div></div>
+      <div class="cell"><div class="k">المدى</div><div class="v" id="band">-</div></div>
+    </div>
+    <div class="msg" id="nmMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. طيف الأنبوبة</h2>
+    <p class="hint">الطيف المستمر بيبدأ عند <span class="ltr">λmin</span> بأقصى طاقة وينزل مع الطول الموجي: <span class="ltr">E = hc / λ</span>. الرسم محسوب من نفس الدالة اللي الاختبارات بتشتغل عليها.</p>
+    <svg id="chart" viewBox="0 0 620 250" role="img" aria-label="طاقة الفوتون مقابل الطول الموجي"></svg>
+    <table>
+      <thead><tr><th>فولت الأنبوبة (kV)</th><th>أقصر طول موجي (nm)</th><th>أقصى طاقة (keV)</th></tr></thead>
+      <tbody id="tubes"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var kvInput = document.getElementById('kv');
+  var nmInput = document.getElementById('nm');
+  var lamMin = document.getElementById('lamMin');
+  var maxE = document.getElementById('maxE');
+  var maxF = document.getElementById('maxF');
+  var speed = document.getElementById('speed');
+  var note = document.getElementById('note');
+  var needV = document.getElementById('needV');
+  var photonE = document.getElementById('photonE');
+  var photonF = document.getElementById('photonF');
+  var band = document.getElementById('band');
+  var nmMsg = document.getElementById('nmMsg');
+  var chart = document.getElementById('chart');
+  var tubes = document.getElementById('tubes');
+
+  function fmt(value, digits) {
+    if (value === 0) return '0';
+    var abs = Math.abs(value);
+    if (abs >= 1e5 || abs < 1e-3) return value.toExponential(2);
+    return value.toPrecision(digits || 4).replace(/\.?0+$/, '');
+  }
+
+  function bandOf(nm) {
+    if (nm > 100) return 'أطول من الأشعة السينية';
+    if (nm > 10) return 'أشعة سينية لينة';
+    if (nm > 0.01) return 'أشعة سينية';
+    if (nm > 0.001) return 'أشعة سينية صلبة';
+    return 'أشعة جاما';
+  }
+
+  function showTube() {
+    var kv = Number(kvInput.value);
+    try {
+      var t = XRayTube.tube(kv);
+      lamMin.innerHTML = '<b>' + fmt(t.lambdaMinNm, 5) + '</b> nm';
+      maxE.innerHTML = '<b>' + fmt(t.maxEnergyKev, 4) + '</b> keV = ' + fmt(t.maxEnergyJ, 3) + ' J';
+      maxF.innerHTML = '<b>' + fmt(t.maxFrequencyHz, 3) + '</b> Hz';
+      speed.innerHTML = '<b>' + fmt(t.speedFractionOfC, 3) + '</b> c = ' + fmt(t.electronSpeedRel, 3) + ' m/s';
+      if (t.relativistic) {
+        note.textContent = 'الإلكترون هنا سريع جداً (' + (t.speedFractionOfC * 100).toFixed(1) +
+          '% من سرعة الضوء)، فمعادلة ½mv² البسيطة بتزيد السرعة بحوالي ' +
+          (t.nonRelOverestimate * 100).toFixed(1) + '%. الرقم المعروض محسوب بالنسبية.';
+        note.className = 'msg';
+      } else {
+        note.textContent = 'الإلكترون بطيء بما يكفي، فمعادلة ½mv² البسيطة مظبوطة هنا.';
+        note.className = 'msg good';
+      }
+      drawChart(kv);
+    } catch (err) {
+      lamMin.textContent = maxE.textContent = maxF.textContent = speed.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  function showWavelength() {
+    var nm = Number(nmInput.value);
+    try {
+      var r = XRayTube.voltageForWavelength(nm);
+      needV.innerHTML = '<b>' + fmt(r.voltageKv, 4) + '</b> kV = ' + fmt(r.voltageV, 4) + ' V';
+      photonE.innerHTML = '<b>' + fmt(r.photonEnergyEv / 1000, 4) + '</b> keV';
+      photonF.innerHTML = '<b>' + fmt(r.frequencyHz, 3) + '</b> Hz';
+      band.textContent = bandOf(nm);
+      nmMsg.textContent = '';
+      nmMsg.className = 'msg';
+    } catch (err) {
+      needV.textContent = photonE.textContent = photonF.textContent = band.textContent = '-';
+      nmMsg.textContent = err.message;
+      nmMsg.className = 'msg bad';
+    }
+  }
+
+  function line(x1, y1, x2, y2, cls) {
+    var el = document.createElementNS(NS, 'line');
+    el.setAttribute('x1', x1); el.setAttribute('y1', y1);
+    el.setAttribute('x2', x2); el.setAttribute('y2', y2);
+    el.setAttribute('stroke', cls || 'rgba(140,120,160,.35)');
+    el.setAttribute('stroke-width', '1');
+    return el;
+  }
+
+  function label(x, y, text, anchor, size) {
+    var el = document.createElementNS(NS, 'text');
+    el.setAttribute('x', x); el.setAttribute('y', y);
+    el.setAttribute('fill', '#8d7f99');
+    el.setAttribute('font-size', size || '11');
+    el.setAttribute('text-anchor', anchor || 'middle');
+    el.setAttribute('font-family', 'Cascadia Mono, Consolas, monospace');
+    el.textContent = text;
+    return el;
+  }
+
+  function drawChart(kv) {
+    while (chart.firstChild) chart.removeChild(chart.firstChild);
+    var s;
+    try { s = XRayTube.spectrum(kv, 60); } catch (e) { return; }
+    var w = 620, h = 250, pad = 46;
+    chart.appendChild(line(pad, h - pad, w - 12, h - pad));
+    chart.appendChild(line(pad, 12, pad, h - pad));
+    var topLambda = s.rows[s.rows.length - 1].lambdaNm;
+    var maxKev = s.maxEnergyKev;
+    var pts = s.rows.map(function (row) {
+      var x = pad + (row.lambdaNm - s.cutoffNm) / (topLambda - s.cutoffNm) * (w - pad - 20);
+      var y = (h - pad) - (row.energyKev / maxKev) * (h - pad - 20);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var poly = document.createElementNS(NS, 'polyline');
+    poly.setAttribute('points', pts);
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', '#c2648f');
+    poly.setAttribute('stroke-width', '2.5');
+    poly.setAttribute('stroke-linejoin', 'round');
+    chart.appendChild(poly);
+    var cutX = pad;
+    var dashed = line(cutX, 12, cutX, h - pad, 'rgba(155,122,208,.85)');
+    dashed.setAttribute('stroke-dasharray', '5 4');
+    chart.appendChild(dashed);
+    chart.appendChild(label(cutX + 6, 26, 'λmin ' + s.cutoffNm.toFixed(5) + ' nm', 'start'));
+    chart.appendChild(label(pad - 8, 20, maxKev.toFixed(0) + ' keV', 'end'));
+    chart.appendChild(label(pad - 8, h - pad + 4, '0', 'end'));
+    chart.appendChild(label(pad, h - pad + 18, s.cutoffNm.toFixed(4) + ' nm', 'start'));
+    chart.appendChild(label(w - 14, h - pad + 18, topLambda.toFixed(4) + ' nm', 'end'));
+    chart.appendChild(label(w / 2, h - 8, 'λ', 'middle', '12'));
+  }
+
+  function fillTubes() {
+    tubes.textContent = '';
+    XRayTube.commonTubes().forEach(function (row) {
+      var tr = document.createElement('tr');
+      var a = document.createElement('td'); a.className = 'num'; a.textContent = row.voltageKv;
+      var b = document.createElement('td'); b.className = 'num'; b.textContent = row.lambdaMinNm.toFixed(6);
+      var c = document.createElement('td'); c.className = 'num'; c.textContent = row.maxEnergyKev;
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+      tubes.appendChild(tr);
+    });
+  }
+
+  kvInput.addEventListener('input', showTube);
+  nmInput.addEventListener('input', showWavelength);
+  fillTubes();
+  showTube();
+  showWavelength();
+})();
+</script>
+</body>
+</html>
