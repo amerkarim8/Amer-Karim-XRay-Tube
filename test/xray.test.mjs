@@ -59,11 +59,11 @@ test('a 2 kV tube stays in the slow electron range', () => {
 });
 
 test('the tube refuses no voltage, a negative voltage, a word and an absurd voltage', () => {
-  assert.throws(() => xray.tube(0), /above zero/);
-  assert.throws(() => xray.tube(-5), /above zero/);
-  assert.throws(() => xray.tube('abc'), /must be a number/);
-  assert.throws(() => xray.tube(2000), /beyond any teaching tube/);
-  assert.throws(() => xray.voltageForWavelength(0), /above zero/);
+  assert.throws(() => xray.tube(0), /أكبر من صفر/);
+  assert.throws(() => xray.tube(-5), /أكبر من صفر/);
+  assert.throws(() => xray.tube('abc'), /لازم يكون رقم/);
+  assert.throws(() => xray.tube(2000), /أكبر من أي أنبوبة تعليمية/);
+  assert.throws(() => xray.voltageForWavelength(0), /أكبر من صفر/);
 });
 
 test('the spectrum starts at the cutoff with the top energy and falls away from it', () => {
