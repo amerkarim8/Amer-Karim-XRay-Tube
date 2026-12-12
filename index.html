@@ -134,7 +134,10 @@
     if (value === 0) return '0';
     var abs = Math.abs(value);
     if (abs >= 1e5 || abs < 1e-3) return value.toExponential(2);
-    return value.toPrecision(digits || 4).replace(/\.?0+$/, '');
+    var s = value.toPrecision(digits || 4);
+    if (s.indexOf('e') >= 0) s = String(Math.round(value));
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
   }
 
   function bandOf(nm) {
